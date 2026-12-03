@@ -15,6 +15,24 @@ jobs:
         run: flutter create --project-name zml_pos --platforms=android .
       - name: Remove default template test
         run: rm -rf test
+
+          name: Build ZML POS APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate Android platform
+        run: flutter create --project-name zml_pos --platforms=android .
+      - name: Remove default template test
+        run: rm -rf test
       - name: Add Bluetooth permissions
         run: |
           python3 - <<'PY'
@@ -40,3 +58,5 @@ jobs:
         with:
           name: ZML-POS-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+
+          
