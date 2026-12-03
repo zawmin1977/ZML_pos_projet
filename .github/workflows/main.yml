@@ -14,9 +14,7 @@ jobs:
       - name: Generate Android platform
         run: flutter create --project-name zml_pos --platforms=android .
       - name: Remove default template test
-        run: rm -rf test
-
-          name: Build ZML POS APK
+        run: rm -rf testname: Build ZML POS APK
 on:
   workflow_dispatch:
   push:
@@ -58,5 +56,7 @@ jobs:
         with:
           name: ZML-POS-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+
+          
 
           
