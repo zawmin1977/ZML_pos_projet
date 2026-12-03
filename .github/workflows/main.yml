@@ -10,6 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         name: Build ZML POS APK
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+name: Build ZML POS APK
 on:
   workflow_dispatch:
   push:
